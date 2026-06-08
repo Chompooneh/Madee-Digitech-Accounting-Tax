@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MADEE Digitech Account & Tax — ผลงาน</title>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0c1a2e;--ink2:#1e3a5f;--sky:#0ea5e9;--sky2:#0284c7;--teal:#06b6d4;
+  --mint:#ecfdf5;--paper:#f8fafc;--white:#ffffff;
+  --gold:#d97706;--warm:#fef3c7;
+  --line:rgba(14,165,233,.15);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Sarabun',sans-serif;background:var(--paper);color:var(--ink);
+  overflow-x:hidden;
+}
+
+/* ── NOISE TEXTURE overlay ── */
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  opacity:.4;
+}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;
+  background:linear-gradient(160deg,#061626 0%,#0c2d4a 45%,#0c4a6e 100%);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+
+/* animated rings */
+.hero::after{
+  content:'';position:absolute;width:900px;height:900px;
+  border:1px solid rgba(14,165,233,.1);border-radius:50%;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:ring 8s ease-in-out infinite;
+}
+.hero::before{
+  content:'';position:absolute;width:600px;height:600px;
+  border:1px solid rgba(14,165,233,.08);border-radius:50%;
+  top:50%;left:50%;transform:translate(-50%,-50%);
+  animation:ring 8s ease-in-out infinite reverse;
+  z-index:0;
+}
+@keyframes ring{0%,100%{transform:translate(-50%,-50%) scale(1)}50%{transform:translate(-50%,-50%) scale(1.06)}}
+
+/* dot grid */
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:radial-gradient(rgba(14,165,233,.12) 1px, transparent 1px);
+  background-size:32px 32px;
+  mask-image:radial-gradient(ellipse 80% 80% at 50% 50%, black 0%, transparent 100%);
+}
+
+.hero-nav{
+  position:relative;z-index:10;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:24px 40px;
+}
+.nav-logo{display:flex;align-items:center;gap:12px}
+.nav-mark{
+  width:44px;height:44px;background:var(--sky);border-radius:10px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:15px;font-weight:700;color:#fff;
+  box-shadow:0 4px 16px rgba(14,165,233,.4);
+}
+.nav-brand{font-size:14px;font-weight:700;color:#e0f2fe;line-height:1.3}
+.nav-brand small{font-size:10px;color:#7dd3fc;font-weight:400;display:block;letter-spacing:1px;text-transform:uppercase}
+.nav-contact{
+  font-size:12px;color:#7dd3fc;font-family:'JetBrains Mono',monospace;
+  text-decoration:none;transition:color .2s;
+}
+.nav-contact:hover{color:#e0f2fe}
+
+.hero-body{
+  flex:1;display:flex;align-items:center;
+  padding:60px 40px 80px;position:relative;z-index:5;
+  gap:60px;
+}
+.hero-left{flex:1;max-width:580px}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(14,165,233,.12);border:1px solid rgba(14,165,233,.25);
+  border-radius:100px;padding:5px 16px;margin-bottom:28px;
+}
+.hero-eyebrow span{font-size:11px;font-weight:600;color:#7dd3fc;letter-spacing:1.5px;text-transform:uppercase}
+.hero-eyebrow-dot{width:6px;height:6px;background:var(--sky);border-radius:50%;animation:blink 1.5s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+
+.hero-name{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(36px,5vw,62px);color:#fff;line-height:1.1;
+  margin-bottom:8px;
+}
+.hero-name-en{
+  font-size:clamp(14px,2vw,20px);color:#7dd3fc;font-weight:400;
+  font-family:'DM Serif Display',serif;font-style:italic;
+  margin-bottom:24px;
+}
+.hero-tagline{
+  font-size:clamp(15px,2.5vw,20px);color:#bae6fd;line-height:1.7;
+  margin-bottom:32px;
+}
+.hero-tagline strong{color:#e0f2fe;font-weight:700}
+
+.hero-pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:40px}
+.pill{
+  padding:6px 16px;border-radius:100px;
+  font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;
+  border:1.5px solid rgba(14,165,233,.3);color:#7dd3fc;
+  background:rgba(14,165,233,.06);
+}
+
+.hero-cta{display:flex;gap:12px;flex-wrap:wrap}
+.cta-primary{
+  padding:13px 28px;background:var(--sky);color:#fff;
+  border-radius:10px;font-weight:700;font-size:14px;
+  text-decoration:none;font-family:'Sarabun',sans-serif;
+  box-shadow:0 6px 24px rgba(14,165,233,.4);
+  transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+}
+.cta-primary:hover{background:#0284c7;transform:translateY(-2px);box-shadow:0 10px 32px rgba(14,165,233,.5)}
+.cta-line{
+  padding:13px 28px;border:1.5px solid rgba(14,165,233,.4);color:#7dd3fc;
+  border-radius:10px;font-weight:700;font-size:14px;
+  text-decoration:none;font-family:'Sarabun',sans-serif;
+  transition:all .2s;display:inline-flex;align-items:center;gap:8px;
+}
+.cta-line:hover{background:rgba(14,165,233,.1);border-color:var(--sky);color:#e0f2fe}
+
+.hero-right{flex-shrink:0}
+.card-float{
+  width:320px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(14,165,233,.2);
+  border-radius:16px;padding:24px;
+  backdrop-filter:blur(12px);
+  animation:float 4s ease-in-out infinite;
+  box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.card-float-logo{
+  width:52px;height:52px;background:var(--sky);border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'JetBrains Mono',monospace;font-size:17px;font-weight:700;color:#fff;
+  margin-bottom:14px;
+}
+.card-float-company{font-size:15px;font-weight:800;color:#e0f2fe;margin-bottom:4px}
+.card-float-sub{font-size:10px;color:#7dd3fc;letter-spacing:1px;text-transform:uppercase;margin-bottom:18px}
+.card-row{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05)}
+.card-row:last-child{border-bottom:none}
+.card-icon{width:24px;text-align:center;font-size:13px;flex-shrink:0}
+.card-val{font-size:11px;color:#94a3b8;font-family:'JetBrains Mono',monospace}
+.card-val b{color:#e2e8f0;font-weight:600}
+
+/* ── SECTION COMMON ── */
+section{padding:80px 40px;max-width:1100px;margin:0 auto}
+.sec-eyebrow{
+  font-size:10px;font-weight:700;color:var(--sky2);letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.sec-eyebrow::before{content:'';width:24px;height:2px;background:var(--sky2)}
+.sec-title{
+  font-family:'DM Serif Display',serif;
+  font-size:clamp(28px,4vw,42px);color:var(--ink);line-height:1.2;margin-bottom:16px;
+}
+.sec-sub{font-size:15px;color:#64748b;line-height:1.8;max-width:520px}
+
+/* ── SERVICES ── */
+#services{padding-top:100px}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px;margin-top:48px}
+.svc-card{
+  background:var(--white);border:1.5px solid #e2e8f0;
+  border-radius:14px;padding:28px;
+  transition:all .25s;position:relative;overflow:hidden;
+}
+.svc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--sky),var(--teal));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s;
+}
+.svc-card:hover{border-color:var(--sky);box-shadow:0 8px 32px rgba(14,165,233,.12);transform:translateY(-4px)}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-icon{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:16px}
+.svc-name{font-size:16px;font-weight:800;color:var(--ink);margin-bottom:8px}
+.svc-desc{font-size:13px;color:#64748b;line-height:1.8}
+
+/* ── TOOLS ── */
+#tools{background:#fff;border-radius:24px;padding:64px 48px;margin:0 40px;box-shadow:0 2px 40px rgba(15,23,42,.05)}
+.tools-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px;margin-top:40px}
+.tool-chip{
+  background:var(--paper);border:1.5px solid #e2e8f0;border-radius:10px;
+  padding:12px 14px;text-align:center;transition:all .2s;cursor:default;
+}
+.tool-chip:hover{border-color:var(--sky);background:rgba(14,165,233,.04)}
+.tool-chip-icon{font-size:22px;margin-bottom:6px}
+.tool-chip-name{font-size:11px;font-weight:700;color:var(--ink2)}
+
+/* ── WORK (ProQuote) ── */
+#work{padding-bottom:100px}
+.work-card{
+  background:linear-gradient(135deg,#061626,#0c2d4a);
+  border-radius:20px;padding:48px;color:#fff;margin-top:48px;
+  position:relative;overflow:hidden;
+  border:1px solid rgba(14,165,233,.15);
+}
+.work-card::before{
+  content:'';position:absolute;top:-60px;right:-60px;
+  width:300px;height:300px;
+  background:radial-gradient(circle,rgba(14,165,233,.15),transparent 70%);
+  border-radius:50%;
+}
+.work-card-tag{
+  display:inline-flex;align-items:center;gap:6px;
+  background:rgba(14,165,233,.15);border:1px solid rgba(14,165,233,.3);
+  border-radius:100px;padding:4px 14px;font-size:10px;color:#7dd3fc;
+  font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:20px;
+}
+.work-card h3{font-family:'DM Serif Display',serif;font-size:32px;color:#fff;margin-bottom:10px}
+.work-card p{font-size:14px;color:#94a3b8;line-height:1.8;max-width:520px;margin-bottom:24px}
+.work-features{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:32px}
+.wf{
+  padding:5px 14px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);border-radius:100px;
+  font-size:12px;color:#bae6fd;
+}
+.work-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--sky);color:#fff;padding:11px 24px;border-radius:9px;
+  font-weight:700;font-size:13px;text-decoration:none;font-family:'Sarabun',sans-serif;
+  transition:all .2s;
+}
+.work-cta:hover{background:#0284c7;transform:translateY(-2px)}
+
+/* ── CREDENTIALS ── */
+.cred-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:40px}
+.cred-card{
+  background:var(--white);border:1.5px solid #e2e8f0;border-radius:12px;padding:22px;
+  display:flex;gap:14px;align-items:flex-start;transition:border .2s;
+}
+.cred-card:hover{border-color:var(--sky)}
+.cred-icon{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.cred-title{font-size:14px;font-weight:700;color:var(--ink);margin-bottom:4px}
+.cred-sub{font-size:12px;color:#64748b;line-height:1.6}
+
+/* ── CONTACT ── */
+#contact{
+  background:linear-gradient(160deg,#061626,#0c4a6e);
+  padding:100px 40px;text-align:center;color:#fff;position:relative;overflow:hidden;
+}
+#contact::before{
+  content:'';position:absolute;inset:0;
+  background-image:radial-gradient(rgba(14,165,233,.08) 1px, transparent 1px);
+  background-size:28px 28px;
+}
+.contact-inner{position:relative;z-index:2;max-width:700px;margin:0 auto}
+.contact-ttl{font-family:'DM Serif Display',serif;font-size:clamp(30px,4vw,48px);color:#fff;margin-bottom:14px}
+.contact-sub{font-size:15px;color:#7dd3fc;margin-bottom:48px;line-height:1.8}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:40px}
+.contact-card{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);
+  border-radius:12px;padding:20px;text-align:center;
+  transition:all .2s;cursor:pointer;text-decoration:none;
+}
+.contact-card:hover{background:rgba(14,165,233,.12);border-color:rgba(14,165,233,.3);transform:translateY(-2px)}
+.contact-card-icon{font-size:26px;margin-bottom:8px}
+.contact-card-label{font-size:10px;color:#7dd3fc;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:4px}
+.contact-card-val{font-size:13px;color:#e0f2fe;font-weight:600;font-family:'JetBrains Mono',monospace}
+.contact-addr{
+  font-size:12px;color:#64748b;margin-top:24px;line-height:1.8;
+}
+.contact-addr b{color:#94a3b8}
+
+/* ── FOOTER ── */
+.site-footer{
+  background:#030d18;padding:24px 40px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
+}
+.site-footer-copy{font-size:11px;color:#334155}
+.site-footer-right{font-size:10px;color:#1e3a5f;font-family:'JetBrains Mono',monospace}
+
+/* ── WATERMARK STAMP (top-right corner) ── */
+.copyright-stamp{
+  position:fixed;bottom:14px;right:14px;z-index:9999;
+  background:rgba(6,22,38,.85);backdrop-filter:blur(8px);
+  border:1px solid rgba(14,165,233,.2);border-radius:8px;
+  padding:6px 12px;font-size:10px;color:#7dd3fc;
+  font-family:'JetBrains Mono',monospace;pointer-events:none;user-select:none;
+  display:flex;align-items:center;gap:6px;
+}
+.cs-dot{width:5px;height:5px;background:var(--sky);border-radius:50%;flex-shrink:0}
+
+/* ── SCROLL ANIMATIONS ── */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ── RESPONSIVE ── */
+@media(max-width:700px){
+  .hero-body{flex-direction:column;padding:40px 20px 60px}
+  .hero-right{display:none}
+  .hero-nav{padding:20px}
+  section{padding:60px 20px}
+  #tools{margin:0 20px;padding:40px 24px}
+  .cred-grid{grid-template-columns:1fr}
+  .work-card{padding:28px}
+  #contact{padding:70px 20px}
+  .site-footer{flex-direction:column;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- Fixed Copyright Stamp -->
+<div class="copyright-stamp">
+  <span class="cs-dot"></span>
+  © MADEE Digitech Account &amp; Tax
+</div>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-grid"></div>
+
+  <nav class="hero-nav">
+    <div class="nav-logo">
+      <div class="nav-mark">MD</div>
+      <div class="nav-brand">
+        MADEE Digitech
+        <small>Account &amp; Tax</small>
+      </div>
+    </div>
+    <a href="tel:+66064624365" class="nav-contact">+66 064 624 6365</a>
+  </nav>
+
+  <div class="hero-body">
+    <div class="hero-left">
+      <div class="hero-eyebrow">
+        <span class="hero-eyebrow-dot"></span>
+        <span>Accounting System &amp; Automation</span>
+      </div>
+      <div class="hero-name">ชมพูเนกข์<br>ทรัพย์มงคลพร</div>
+      <div class="hero-name-en">Chompooneh Sapmongkolporn</div>
+      <div class="hero-tagline">
+        <strong>Smart Tax, Seamless Tech</strong><br>
+        วางระบบบัญชีและสร้างเครื่องมืออัตโนมัติ<br>
+        ระบบบัญชีอัจฉริยะเพื่อธุรกิจคุณ
+      </div>
+      <div class="hero-pills">
+        <span class="pill">Digital Accounting</span>
+        <span class="pill">Tax Automation</span>
+        <span class="pill">Business Insights</span>
+        <span class="pill">AI Systems</span>
+      </div>
+      <div class="hero-cta">
+        <a href="#contact" class="cta-primary">📞 ติดต่อเลย</a>
+        <a href="#work" class="cta-line">🛠️ ดูผลงาน</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="card-float">
+        <div class="card-float-logo">MD</div>
+        <div class="card-float-company">MADEE Digitech</div>
+        <div class="card-float-sub">Account &amp; Tax</div>
+        <div class="card-row">
+          <div class="card-icon">📱</div>
+          <div class="card-val"><b>+66 064 624 6365</b></div>
+        </div>
+        <div class="card-row">
+          <div class="card-icon">💬</div>
+          <div class="card-val">Line: <b>madeetk</b></div>
+        </div>
+        <div class="card-row">
+          <div class="card-icon">✉️</div>
+          <div class="card-val"><b>madee.2020.official</b></div>
+        </div>
+        <div class="card-row">
+          <div class="card-icon">📍</div>
+          <div class="card-val">Bang Khun Thian, Bangkok</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ SERVICES ═══ -->
+<section id="services">
+  <div class="sec-eyebrow reveal">บริการ</div>
+  <div class="sec-title reveal">บริการที่เราเชี่ยวชาญ</div>
+  <div class="sec-sub reveal">วางระบบบัญชีดิจิทัลครบวงจร ตั้งแต่ Setup จนถึง Automation พร้อม AI</div>
+  <div class="services-grid">
+    <div class="svc-card reveal">
+      <div class="svc-icon" style="background:#e0f2fe">🏢</div>
+      <div class="svc-name">วางระบบบัญชี</div>
+      <div class="svc-desc">Accounting System Setup ครบวงจร สำหรับธุรกิจทุกขนาด ตั้งแต่ SME จนถึงองค์กรขนาดใหญ่</div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon" style="background:#dcfce7">🤖</div>
+      <div class="svc-name">Tax Automation</div>
+      <div class="svc-desc">สร้างเครื่องมืออัตโนมัติสำหรับงานภาษี ลดความผิดพลาด ประหยัดเวลา และเพิ่มประสิทธิภาพ</div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon" style="background:#fef3c7">📊</div>
+      <div class="svc-name">Business Insights</div>
+      <div class="svc-desc">วิเคราะห์ข้อมูลทางการเงิน สร้าง Dashboard และ Report ที่ช่วยตัดสินใจทางธุรกิจได้ทันที</div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon" style="background:#f3e8ff">🧠</div>
+      <div class="svc-name">AI Integration</div>
+      <div class="svc-desc">นำ AI มาประยุกต์ใช้ในสำนักงานบัญชี ทำให้งานที่เคยใช้เวลาชั่วโมงเสร็จในไม่กี่นาที</div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon" style="background:#fee2e2">🔍</div>
+      <div class="svc-name">ตรวจสอบบัญชี</div>
+      <div class="svc-desc">ผู้ทำบัญชี CPD รับรองจากกรมพัฒนาธุรกิจการค้า พร้อมให้คำปรึกษาและตรวจสอบบัญชีอย่างมืออาชีพ</div>
+    </div>
+    <div class="svc-card reveal">
+      <div class="svc-icon" style="background:#e0f2fe">⚙️</div>
+      <div class="svc-name">Software Training</div>
+      <div class="svc-desc">อบรมการใช้งานซอฟต์แวร์บัญชี และเครื่องมืออัตโนมัติ ให้ทีมงานของคุณทำงานได้อย่างมีประสิทธิภาพ</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TOOLS ═══ -->
+<div id="tools">
+  <div style="max-width:1100px;margin:0 auto">
+    <div class="sec-eyebrow reveal">เครื่องมือ</div>
+    <div class="sec-title reveal">เชี่ยวชาญเครื่องมือชั้นนำ</div>
+    <div class="tools-grid">
+      <div class="tool-chip reveal"><div class="tool-chip-icon">📊</div><div class="tool-chip-name">Excel Automation</div></div>
+      <div class="tool-chip reveal"><div class="tool-chip-icon">🤖</div><div class="tool-chip-name">Claude AI</div></div>
+      <div class="tool-chip reveal"><div class="tool-chip-icon">📋</div><div class="tool-chip-name">Express</div></div>
+      <div class="tool-chip reveal"><div class="tool-chip-icon">💼</div><div class="tool-chip-name">FlowAccount</div></div>
+      <div class="tool-chip reveal"><div class="tool-chip-icon">☁️</div><div class="tool-chip-name">Google Sheets</div></div>
+      <div class="tool-chip reveal"><div class="tool-chip-icon">🔗</div><div class="tool-chip-name">Zapier / Make</div></div>
+      <div class="tool-chip reveal"><div class="tool-chip-icon">📄</div><div class="tool-chip-name">Tax Invoice</div></div>
+      <div class="tool-chip reveal"><div class="tool-chip-icon">🏛️</div><div class="tool-chip-name">RD e-Filing</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ WORK / PORTFOLIO ═══ -->
+<section id="work" style="padding-top:100px">
+  <div class="sec-eyebrow reveal">ผลงาน</div>
+  <div class="sec-title reveal">ผลงานที่พัฒนา</div>
+  <div class="sec-sub reveal">ตัวอย่างซอฟต์แวร์และเครื่องมืออัตโนมัติที่สร้างขึ้นเพื่อสายงานระบบ IT และบัญชี</div>
+
+  <div class="work-card reveal">
+    <div class="work-card-tag">
+      <span style="width:6px;height:6px;background:#7dd3fc;border-radius:50%;display:inline-block"></span>
+      Software Development
+    </div>
+    <h3>ProQuote Pro</h3>
+    <p>ระบบทำใบเสนอราคาสำหรับช่างระบบ CCTV / Network / Safety — วาดผังพื้น, คำนวณสายเคเบิล, ออกใบเสนอราคา และค้นราคาตลาดด้วย AI แบบครบจบในไฟล์เดียว</p>
+    <div class="work-features">
+      <span class="wf">📐 วาดผังพื้น Multi-floor</span>
+      <span class="wf">📏 คำนวณสายอัตโนมัติ</span>
+      <span class="wf">🤖 AI ค้นราคาตลาด</span>
+      <span class="wf">🖨️ พิมพ์ใบเสนอราคา</span>
+      <span class="wf">🔑 ระบบ License</span>
+      <span class="wf">📊 ติดตาม Margin</span>
+    </div>
+    <a href="#contact" class="work-cta">📩 สนใจติดต่อ</a>
+  </div>
+</section>
+
+<!-- ═══ CREDENTIALS ═══ -->
+<section id="credentials" style="padding-top:0">
+  <div class="sec-eyebrow reveal">คุณสมบัติ</div>
+  <div class="sec-title reveal">ประสบการณ์และใบรับรอง</div>
+  <div class="cred-grid">
+    <div class="cred-card reveal">
+      <div class="cred-icon" style="background:#e0f2fe">📜</div>
+      <div>
+        <div class="cred-title">ผู้ทำบัญชี CPD</div>
+        <div class="cred-sub">รับรองจากกรมพัฒนาธุรกิจการค้า กระทรวงพาณิชย์ — มาตรฐานการทำบัญชีตามกฎหมาย</div>
+      </div>
+    </div>
+    <div class="cred-card reveal">
+      <div class="cred-icon" style="background:#dcfce7">🧠</div>
+      <div>
+        <div class="cred-title">ผู้เชี่ยวชาญ AI สายบัญชี</div>
+        <div class="cred-sub">ประสบการณ์วางระบบ AI ในสำนักงานบัญชีและการตรวจสอบบัญชีมาอย่างต่อเนื่อง</div>
+      </div>
+    </div>
+    <div class="cred-card reveal">
+      <div class="cred-icon" style="background:#fef3c7">⚡</div>
+      <div>
+        <div class="cred-title">Automation Specialist</div>
+        <div class="cred-sub">สร้างเครื่องมืออัตโนมัติสำหรับงานบัญชี ภาษี และ Reporting ลดงาน manual ได้อย่างมีประสิทธิภาพ</div>
+      </div>
+    </div>
+    <div class="cred-card reveal">
+      <div class="cred-icon" style="background:#f3e8ff">🏢</div>
+      <div>
+        <div class="cred-title">Accounting System Consultant</div>
+        <div class="cred-sub">ที่ปรึกษาด้านการวางระบบบัญชีดิจิทัล ให้คำแนะนำแก่ธุรกิจ SME และองค์กร</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CONTACT ═══ -->
+<div id="contact">
+  <div class="contact-inner">
+    <div class="contact-ttl reveal">ติดต่อเรา</div>
+    <div class="contact-sub reveal">พร้อมให้คำปรึกษาและวางระบบให้ธุรกิจของคุณ<br>ติดต่อได้เลยทุกช่องทาง</div>
+    <div class="contact-grid">
+      <a class="contact-card reveal" href="tel:+66064624365">
+        <div class="contact-card-icon">📱</div>
+        <div class="contact-card-label">Phone</div>
+        <div class="contact-card-val">064 624 6365</div>
+      </a>
+      <a class="contact-card reveal" href="https://line.me/ti/p/madeetk" target="_blank">
+        <div class="contact-card-icon">💬</div>
+        <div class="contact-card-label">Line ID</div>
+        <div class="contact-card-val">madeetk</div>
+      </a>
+      <a class="contact-card reveal" href="mailto:madee.2020.official@gmail.com">
+        <div class="contact-card-icon">✉️</div>
+        <div class="contact-card-label">Email</div>
+        <div class="contact-card-val" style="font-size:10px">madee.2020.official<br>@gmail.com</div>
+      </a>
+    </div>
+    <div class="contact-addr reveal">
+      <b>📍 264/220 Soi Thian Talay 19, Bang Khun Thian-Chai Talay Road,</b><br>
+      Tha Kham, Bang Khun Thian, Bangkok 10150
+    </div>
+  </div>
+</div>
+
+<!-- ═══ FOOTER ═══ -->
+<footer class="site-footer">
+  <div class="site-footer-copy">© 2025 MADEE Digitech Account &amp; Tax — ชมพูเนกข์ ทรัพย์มงคลพร. All rights reserved.</div>
+  <div class="site-footer-right">Smart Tax, Seamless Tech</div>
+</footer>
+
+<script>
+// Scroll reveal
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{ if(e.isIntersecting) e.target.classList.add('in'); });
+}, {threshold:0.12, rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.reveal').forEach((el,i)=>{
+  el.style.transitionDelay = (i % 4) * 0.08 + 's';
+  obs.observe(el);
+});
+</script>
+</body>
+</html>
